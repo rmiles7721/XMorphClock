@@ -71,7 +71,7 @@ internal class HomeClockSession(
         clock.setLargeProgress(0f)
         clock.pivotX = 0f
         clock.pivotY = 0f
-        root.clipChildren = true
+        root.clipChildren = false
         root.viewTreeObserver.addOnPreDrawListener(fitter)
         root.addView(clock, FrameLayout.LayoutParams(clockWidth, ViewGroup.LayoutParams.WRAP_CONTENT))
         show(width, height)

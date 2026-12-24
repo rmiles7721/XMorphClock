@@ -205,7 +205,10 @@ internal class HomeClockFlight(private val context: Context, private val fontCon
     }
 
     private fun attach(view: ClockFaceView, width: Int) {
-        val container = root ?: FrameLayout(context).also { root = it }
+        val container = root ?: FrameLayout(context).also {
+            it.clipChildren = false
+            root = it
+        }
         container.addView(view, FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT))
         if (container.parent != null || container.isAttachedToWindow) return
         val params = WindowManager.LayoutParams(
