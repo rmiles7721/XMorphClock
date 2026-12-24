@@ -4,6 +4,8 @@
 
 # XMorph Clock
 
+> **Fork with Nova Launcher support.** This is a fork of [Mahmud0808/XMorphClock](https://github.com/Mahmud0808/XMorphClock) that adds Nova Launcher (`com.teslacoilsw.launcher`) to the launchers that can show the XMorph Clock home screen widget. It was made for Nova 8.1.1. Everything else is unchanged from the original. It is signed with a different key, so uninstall the original app before installing this one.
+
 Give your lockscreen a clock that's truly yours.
 
 XMorph Clock replaces the stock lockscreen clock with beautiful, animated clock faces. Digits morph smoothly every minute, the clock flows between the big and small styles, and it melts into a calm look on the Always-on Display. You can also add weather, widgets, your own text and photos anywhere on the lockscreen.
@@ -47,8 +49,8 @@ Not sure about your phone? Install the app and open **Status**. It shows right a
 
 ## Installation
 
-1. Download the latest APK from [Releases](https://github.com/Mahmud0808/XMorphClock/releases) and install it.
-2. Open your Xposed manager (for example LSPosed), enable **XMorph Clock**, and make sure **System UI** is ticked in its scope.
+1. Download the latest APK from [Releases](https://github.com/rmiles7721/XMorphClock/releases) and install it.
+2. Open your Xposed manager (for example LSPosed), enable **XMorph Clock**, and make sure **System UI** is ticked in its scope. For the home screen clock, also tick your launcher (**Nova Launcher** is supported in this fork).
 3. Grant XMorph Clock root access. Magisk asks when you open the app; on KernelSU and APatch, allow it in the manager first.
 4. Restart System UI from the app's **Status** screen.
 5. Lock your phone and enjoy your new clock.
