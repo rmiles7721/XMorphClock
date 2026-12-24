@@ -1,0 +1,50 @@
+name: Release Nova Fork
+
+# Actions tab > Release Nova Fork > Run workflow: builds a signed APK from the chosen
+# branch and publishes it as a release. Notes come from .github/release-notes-nova.md.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, e.g. v1.0.7-nova1'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository_owner != 'Mahmud0808'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Write sign info
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+        run: |
+          [ -n "$KEYSTORE" ] || { echo "Signing secrets are missing"; exit 1; }
+          echo storePassword='${{ secrets.KEYSTORE_PASSWORD }}' >> keystore.properties
+          echo keyAlias='${{ secrets.KEY_ALIAS }}' >> keystore.properties
+          echo keyPassword='${{ secrets.KEY_PASSWORD }}' >> keystore.properties
+          echo storeFile='${{ github.workspace }}/key.jks' >> keystore.properties
+          echo "$KEYSTORE" | base64 --decode > key.jks
+
+      - name: Build
+        run: bash ./gradlew assembleRelease -Dorg.gradle.internal.repository.max.retries=6 -Dorg.gradle.internal.repository.initial.backoff=2000
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          apk="XMorphClock-Nova-$TAG.apk"
+          cp app/build/outputs/apk/release/*.apk "$apk"
+          gh release create "$TAG" "$apk" --title "XMorph Clock ${TAG#v}" --target "$GITHUB_SHA" --notes-file .github/release-notes-nova.md --latest
